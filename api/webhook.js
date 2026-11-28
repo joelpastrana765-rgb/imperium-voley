@@ -41,7 +41,7 @@ export default async function handler(req, res) {
           respuesta = "📄 FICHA DE INSCRIPCIÓN IMPERIUM VOLEY:\n\nAquí tienes la ficha original para llenar e imprimir:\n\nhttps://imperium-voley-p6vc.vercel.app/Ficha-Imperium.pdf\n\nRecuerda traer:\n- Tarjeta de identidad o cédula del deportista\n- Cédula del acudiente\n- Seguro médico / EPS\n\nEntrenador: +57 302 4404924";
 
         // INSCRIPCION
-        } else if (lower.includes("inscrib")) {
+       } else if (lower.includes("inscrip") || lower.includes("inscrib")) {
           respuesta = "📝 INSCRIPCIÓN IMPERIUM VOLEY:\n\nPara inscribirte necesitas traer:\n\n1. Nombre completo del deportista\n2. Edad\n3. ¿Eres mujer u hombre?\n4. Tarjeta de identidad o cédula del deportista\n5. Cédula del acudiente\n6. Seguro médico / EPS del deportista\n\nInscripción: $30.000\nMensualidad: $40.000\n\nY aquí te dejo la ficha:\nhttps://imperium-voley-p6vc.vercel.app/Ficha-Imperium.pdf\n\nEntrenador: +57 302 4404924";
 
         // HORARIOS
