@@ -22,16 +22,22 @@ export default async function handler(req, res) {
         const de = mensaje.from;
         const texto = (mensaje.text?.body || "").toLowerCase();
         let respuesta = "";
-
-        if (texto.includes('hola') || texto.includes('info') || texto.includes('precio') || texto.includes('inscrib')) {
-          respuesta = `Hola, soy el entrenador de Imperium ⚽\nBienvenido, ¿cómo te puedo ayudar?\n\n*INFORMACIÓN IMPERIUM*\n📍 Lugar: Patinódromo\n💰 Mensualidad: $40.000\n📝 Inscripción: $30.000\n\n🕐 HORARIOS - Todos de 5:00 PM a 9:00 PM\n👨 Hombres: Lunes, Miércoles y Viernes\n👩 Mujeres: Martes, Jueves y Sábado\n\n✅ Todas las categorías\n\n📄 ¿QUÉ NECESITAS PARA INSCRIBIRTE?\n1. Cédula del acudiente\n2. ADRES\n3. Tarjeta de identidad del deportista o cédula\n\nSi quieres inscribirte, escríbeme tu nombre y edad y te aparto tu cupo.`;
-        } else if (texto.includes('horario')) {
-          respuesta = `🕐 HORARIOS IMPERIUM - 5:00 PM a 9:00 PM\n👨 Hombres: Lunes, Miércoles y Viernes\n👩 Mujeres: Martes, Jueves y Sábado\n📍 Patinódromo`;
-        } else if (texto.includes('pago') || texto.includes('deuda') || texto.includes('debo')) {
-          respuesta = `Para revisar tu pago, escríbeme tu nombre completo y te confirmo cuánto debes y hasta cuándo tienes plazo. El plazo es hasta el 5 de cada mes.`;
-        }
-
-        if (respuesta) {
+        
+if (lower.includes("precio")) {
+  respuesta = "🏐 PRECIOS IMPERIUM VOLEY:\n\n- Mensualidad: $40.000\n- Inscripción: $30.000 (pago único)\n\nIncluye entrenamientos y acompañamiento en partidos.\n\n¿Quieres inscribirte? Escribe *inscribirme*";
+} else if (lower.includes("horario")) {
+  respuesta = "🕒 HORARIOS IMPERIUM VOLEY:\n\n👧 MUJERES:\nMartes, Jueves y Sábado\n5pm - 9pm\n\n👦 HOMBRES:\nLunes, Miércoles y Viernes\n5pm - 9pm\n\nLugar: Aguachica, Cesar";
+} else if (lower.includes("pago")) {
+  respuesta = "💳 PAGOS IMPERIUM VOLEY:\n\nNequi: 302 4404924\n\nMensualidad: $40.000\nInscripción: $30.000\n\nDespués de pagar, manda el comprobante por aquí 🙏\nDudas: +57 302 4404924 (Entrenador)";
+} else if (lower.includes("inscrib")) {
+  respuesta = "📝 INSCRIPCIÓN IMPERIUM VOLEY:\n\nPara inscribirte escríbenos:\n1. Nombre completo\n2. Edad\n3. ¿Eres mujer u hombre?\n\nInscripción: $30.000\nMensualidad: $40.000\n\nEntrenador: +57 302 4404924";
+} else if (lower.includes("info")) {
+  respuesta = "📋 INFORMACIÓN IMPERIUM VOLEY:\n\nEscuela de voleibol en Aguachica, Cesar.\nFormamos niñas, niños y jóvenes en técnica, juego en equipo y disciplina.\n\n👧 Mujeres: Mar, Jue y Sáb 5pm - 9pm\n👦 Hombres: Lun, Mié y Vie 5pm - 9pm\n\nEscribe *precio*, *horario* o *pago*";
+} else if (lower.includes("hola")) {
+  respuesta = "👋 Hola, soy el entrenador de Imperium Voley 🏐\n\nBienvenido a la escuela de voleibol de Aguachica.\n\nEscribe *info*, *precio*, *horario* o *pago*";
+} else {
+  respuesta = "No te entendí 😅 Escribe *info* para ver las opciones de voley.";
+} {
           await fetch(`https://graph.facebook.com/v21.0/${PHONE_ID}/messages`, {
             method: 'POST',
             headers: { 'Authorization': `Bearer ${TOKEN_META}`, 'Content-Type': 'application/json' },
